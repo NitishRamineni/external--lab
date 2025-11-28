@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic Multi-Step Student Form</title>
+</head>
+<body>
+    <h2>Student Registration (Two Steps)</h2>
+
+    <form id="studentForm" onsubmit="return false;">
+        <!-- Step 1 -->
+        <div id="step1">
+            <h3>Step 1: Enter Details</h3>
+            <label>Name:
+                <input type="text" id="name" required>
+            </label><br><br>
+            <label>Email:
+                <input type="email" id="email" required>
+            </label><br><br>
+            <button type="button" onclick="goNext()">Next</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step2" style="display:none;">
+            <h3>Step 2: Summary</h3>
+            <p>Name: <span id="showName"></span></p>
+            <p>Email: <span id="showEmail"></span></p>
+            <button type="button" onclick="goBack()">Back</button>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        function goNext() {
+            // Take values from inputs and show in summary
+            var n = document.getElementById("name").value;
+            var e = document.getElementById("email").value;
+
+            document.getElementById("showName").textContent = n;
+            document.getElementById("showEmail").textContent = e;
+
+            document.getElementById("step1").style.display = "none";
+            document.getElementById("step2").style.display = "block";
+        }
+
+        function goBack() {
+            document.getElementById("step2").style.display = "none";
+            document.getElementById("step1").style.display = "block";
+        }
+    </script>
+</body>
+</html>
